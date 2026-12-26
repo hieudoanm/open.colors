@@ -24,7 +24,9 @@ permissions:
   workflow_dispatch:
 
 concurrency:
-  group: ci-desktop-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group:
+    ci-desktop-${{ github.workflow }}-${{ github.event.pull_request.number ||
+    github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -82,30 +84,75 @@ jobs:
           path: dist/*
           if-no-files-found: error
           retention-days: 7
-
-  desktop-app:
-    name: Desktop App (macOS .app)
-    runs-on: macos-latest
+  rune-build:
+    name: Rune - Build ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            target: aarch64-apple-darwin
+          - os: macos-latest
+            target: x86_64-apple-darwin
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+          - os: windows-11-arm
+            target: aarch64-pc-windows-msvc
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
-      - name: Install Rust toolchain
+
+      - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
+
       - name: Cache cargo
         uses: Swatinem/rust-cache@v2.9.3
-      - name: Build .app bundles (arm64 + x86_64)
-        run: packages/apps/desktop/rune/scripts/package-app.sh
-      - name: Package release DMG
+        with:
+          key: ${{ matrix.target }}
+
+      - name: Package .app + DMG (macOS)
+        if: runner.os == 'macOS'
+        working-directory: packages/apps/desktop/rune
+        shell: bash
+        run: ./scripts/package-app.sh ${{ matrix.target }}
+
+      - name: Build release executable (Windows)
+        if: runner.os == 'Windows'
+        working-directory: packages/apps/desktop/rune
+        shell: bash
         run: |
-          mkdir -p dist staging/arm64 staging/x86_64
-          cp -R "packages/apps/desktop/rune/target/dist/stage-arm64/Colors Vision.app" staging/arm64/
-          cp -R "packages/apps/desktop/rune/target/dist/stage-x86_64/Colors Vision.app" staging/x86_64/
-          hdiutil create -volname "Colors Vision" -srcfolder staging -ov -format UDZO \
-            "$GITHUB_WORKSPACE/dist/desktop-colors-vision-macos.dmg"
-      - name: Upload artifact
+          rustup target add ${{ matrix.target }}
+          cargo build --release --locked --target ${{ matrix.target }}
+
+      - name: Stage Windows artifact
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          mkdir -p dist-rune
+          target_dir="$(cd packages/apps/desktop/rune && cargo metadata --format-version 1 --no-deps | tr ',' '\n' | sed -n 's/.*"target_directory":"\([^"]*\)".*/\1/p' | head -1)"
+          cp "$target_dir/${{ matrix.target }}/release/colors-vision.exe" "dist-rune/colors-vision-${{ matrix.target }}.exe"
+          cd dist-rune && sha256sum "colors-vision-${{ matrix.target }}.exe" > "colors-vision-${{ matrix.target }}.exe.sha256"
+
+      - name: Upload macOS artifact
+        if: runner.os == 'macOS'
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: desktop-colors-vision-macos
-          path: dist/desktop-colors-vision-macos.dmg
+          name: desktop-colors-vision-rune-${{ matrix.target }}
+          path: |
+            packages/apps/desktop/rune/target/dist/colors-vision-${{ matrix.target }}.dmg
+            packages/apps/desktop/rune/target/dist/colors-vision-${{ matrix.target }}.dmg.sha256
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload Windows artifact
+        if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: desktop-colors-vision-rune-${{ matrix.target }}
+          path: |
+            dist-rune/colors-vision-${{ matrix.target }}.exe
+            dist-rune/colors-vision-${{ matrix.target }}.exe.sha256
           if-no-files-found: error
           retention-days: 7

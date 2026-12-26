@@ -87,14 +87,19 @@ install_desktop() {
       # Prefer the .app bundle DMG (arm64 + x86_64) into /Applications.
       local tmp dmg mnt url app
       tmp="$(mktemp -d)"
-      dmg="$tmp/desktop-colors-vision-macos.dmg"
+      local triple
+      case "$(uname -m)" in
+        arm64)  triple="aarch64-apple-darwin" ;;
+        *)      triple="x86_64-apple-darwin" ;;
+      esac
+      dmg="$tmp/colors-vision-${triple}.dmg"
       mnt="$tmp/mnt"
-      url="https://github.com/${REPO}/releases/latest/download/desktop-colors-vision-macos.dmg"
+      url="https://github.com/${REPO}/releases/latest/download/colors-vision-${triple}.dmg"
       if command -v hdiutil >/dev/null 2>&1 \
-          && desktop_download "desktop-colors-vision-macos.dmg" "$dmg" \
+          && desktop_download "colors-vision-${triple}.dmg" "$dmg" \
           && hdiutil attach "$dmg" -mountpoint "$mnt" -nobrowse -quiet 2>/dev/null \
-          && [ -d "$mnt/$(uname -m)/Colors Vision.app" ]; then
-        app="$mnt/$(uname -m)/Colors Vision.app"
+          && [ -d "$mnt/Colors Vision.app" ]; then
+        app="$mnt/Colors Vision.app"
         local dest="/Applications"
         [ -w "$dest" ] || { dest="$HOME/Applications"; mkdir -p "$dest"; }
         rm -rf "$dest/Colors Vision.app"
