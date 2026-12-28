@@ -51,13 +51,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7.0.1
 
-      - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
+      - name: Set up Rust via ovm
+        uses: hieudoanm/open.version.manager@master
         with:
-          targets: wasm32-unknown-unknown
-
-      - name: Cache cargo
-        uses: Swatinem/rust-cache@v2.9.3
+          install: rust
 
       - name: Build open-colors-wasm package
         working-directory: crates/open-colors-wasm
