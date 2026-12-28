@@ -59,8 +59,9 @@ jobs:
         run: cargo clippy -p colors-vision --all-targets -- -D warnings
       - name: Test
         run: cargo test -p colors-vision
-      - name: Install Rust target ${{ matrix.target }}
-        run: ovm component add --target "${{ matrix.target }}"
+      - name: Install Rust x86_64 target (macOS only)
+        if: matrix.os == 'macos-latest'
+        run: ovm component add --target x86_64-apple-darwin
       - name: Build
         run: cargo build -p colors-vision --release
       - name: Build x86_64 binary (macOS only)
