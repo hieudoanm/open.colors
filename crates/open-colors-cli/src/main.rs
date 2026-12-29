@@ -3,6 +3,8 @@
 //! All colour math lives in the `color` crate (open-colors-core); this binary
 //! only parses arguments, formats output, and dispatches.
 
+mod figlet;
+
 use clap::{Parser, Subcommand};
 use color::{parse, Color, PaletteStyle};
 use std::process::ExitCode;
@@ -433,6 +435,7 @@ fn run_figma(cmd: &FigmaCommand, json: bool) -> Result<(), String> {
 }
 
 fn main() -> ExitCode {
+    eprintln!("{}", figlet::self_banner());
     let cli = Cli::parse();
     match run(&cli) {
         Ok(()) => ExitCode::SUCCESS,
