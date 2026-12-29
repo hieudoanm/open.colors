@@ -8,7 +8,7 @@ permissions:
     branches: ['master']
     paths:
       - 'packages/apps/**'
-      - '.github/workflows/ci-desktop-rune.yaml'
+      - '.github/workflows/ci-cross-rune.yaml'
       - 'crates/**'
       - 'Cargo.toml'
       - 'Cargo.lock'
@@ -16,7 +16,7 @@ permissions:
   pull_request:
     paths:
       - 'packages/apps/**'
-      - '.github/workflows/ci-desktop-rune.yaml'
+      - '.github/workflows/ci-cross-rune.yaml'
       - 'crates/**'
       - 'Cargo.toml'
       - 'Cargo.lock'
@@ -111,13 +111,13 @@ jobs:
 
       - name: Package .app + DMG (macOS)
         if: runner.os == 'macOS'
-        working-directory: packages/apps/desktop/rune
+        working-directory: packages/apps/cross/rune
         shell: bash
         run: ./scripts/package-app.sh ${{ matrix.target }}
 
       - name: Build release executable (Windows)
         if: runner.os == 'Windows'
-        working-directory: packages/apps/desktop/rune
+        working-directory: packages/apps/cross/rune
         shell: bash
         run: |
           cargo build --release --locked --target ${{ matrix.target }}
@@ -127,7 +127,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p dist-rune
-          target_dir="$(cd packages/apps/desktop/rune && cargo metadata --format-version 1 --no-deps | tr ',' '\n' | sed -n 's/.*"target_directory":"\([^"]*\)".*/\1/p' | head -1)"
+          target_dir="$(cd packages/apps/cross/rune && cargo metadata --format-version 1 --no-deps | tr ',' '\n' | sed -n 's/.*"target_directory":"\([^"]*\)".*/\1/p' | head -1)"
           cp "$target_dir/${{ matrix.target }}/release/colors-vision.exe" "dist-rune/colors-vision-${{ matrix.target }}.exe"
           cd dist-rune && sha256sum "colors-vision-${{ matrix.target }}.exe" > "colors-vision-${{ matrix.target }}.exe.sha256"
 
@@ -137,8 +137,8 @@ jobs:
         with:
           name: desktop-colors-vision-rune-${{ matrix.target }}
           path: |
-            packages/apps/desktop/rune/target/dist/colors-vision-${{ matrix.target }}.dmg
-            packages/apps/desktop/rune/target/dist/colors-vision-${{ matrix.target }}.dmg.sha256
+            packages/apps/cross/rune/target/dist/colors-vision-${{ matrix.target }}.dmg
+            packages/apps/cross/rune/target/dist/colors-vision-${{ matrix.target }}.dmg.sha256
           if-no-files-found: error
           retention-days: 7
 

@@ -1,16 +1,16 @@
-# packages/apps/desktop — open.colors desktop app
+# packages/apps/cross — open.colors desktop app
 
 `colors-vision` — desktop camera colour meter. Single Rust binary: Rune +
 rune-kit UI, `nokhwa` webcam capture, `open-colors-core` for all colour
-conversions (plus a macOS ambient-light-sensor fallback). See
-`rune/AGENTS.md` for details.
+conversions (plus a macOS ambient-light-sensor fallback). See `rune/AGENTS.md`
+for details.
 
 ## Layout
 
 - `rune/` (`colors-vision`):
   - `src/sample.rs` — pure RGBA-slice → `Color` sampling (unit-testable)
-  - `src/camera.rs` — `nokhwa` capture thread (`camera-sync-impl` feature
-    keeps `Camera: Send`)
+  - `src/camera.rs` — `nokhwa` capture thread (`camera-sync-impl` feature keeps
+    `Camera: Send`)
   - `src/sensor.rs` — macOS IOKit HID ambient-light sensor + display-flash
     fallback (`cfg(target_os = "macos")`; `build.rs` links PrivateFrameworks)
   - `src/theme.rs`/`src/view.rs` — Linear theme UI
@@ -29,9 +29,8 @@ cargo llvm-cov -p colors-vision --all-targets   # ≥80% line coverage
 
 ## Conventions
 
-- Colour math lives in `open-colors-core` only — never reimplement
-  conversions; call `Color`/`Rgb` methods.
-- Camera frames flow worker → shared `rune::Pixels::set`; status over an
-  mpsc channel drained in `State::poll` — no per-frame copies or unbounded
-  queues.
+- Colour math lives in `open-colors-core` only — never reimplement conversions;
+  call `Color`/`Rgb` methods.
+- Camera frames flow worker → shared `rune::Pixels::set`; status over an mpsc
+  channel drained in `State::poll` — no per-frame copies or unbounded queues.
 - UI is Rune + rune-kit, never egui/eframe.

@@ -21,7 +21,7 @@ cd "$REPO_ROOT"
 VSCODE_DIR="$REPO_ROOT/packages/extensions/editors/vscode"
 ZED_DIR="$REPO_ROOT/packages/extensions/editors/zed"
 JETBRAINS_DIR="$REPO_ROOT/packages/extensions/editors/jetbrains"
-DESKTOP_DIR="$REPO_ROOT/packages/apps/desktop/rune"
+DESKTOP_DIR="$REPO_ROOT/packages/apps/cross/rune"
 
 BINARY="$REPO_ROOT/target/release/open-colors"
 INSTALL_DIR="${INSTALL_DIR:-$HOME/.local/bin}"
