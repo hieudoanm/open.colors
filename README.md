@@ -1,6 +1,7 @@
 # open.colors
 
-[![CI](https://github.com/hieudoanm/open.colors/actions/workflows/ci-cli.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/open.colors/actions/workflows/ci-cli.yaml?branch=master) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/hieudoanm/open.colors/actions/workflows/ci-cli.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/open.colors/actions/workflows/ci-cli.yaml?branch=master)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Topics: `color`, `palette`, `design-tokens`, `rust`, `cli`
 
@@ -20,11 +21,14 @@ Color conversion and palette generation, locally.
 
 ## Features
 
-- Single static binary; prebuilt releases for macOS (arm64/amd64) and Linux (x86_64).
-- Cargo workspace with focused crates: `open-colors-core` (conversions, palette math, Figma data)
-  and `open-colors-cli` (clap CLI), plus a `open-colors-wasm` browser build.
+- Single static binary; prebuilt releases for macOS (arm64/amd64) and Linux
+  (x86_64).
+- Cargo workspace with focused crates: `open-colors-core` (conversions, palette
+  math, Figma data) and `open-colors-cli` (clap CLI), plus a `open-colors-wasm`
+  browser build.
 - `--json` output on every command for scripting; `--swatch` for ANSI previews.
-- CI builds, tests, publishes the `latest` GitHub release, and deploys the landing page.
+- CI builds, tests, publishes the `latest` GitHub release, and deploys the
+  landing page.
 
 ## Get Started
 
@@ -37,14 +41,6 @@ curl -fsSL https://raw.githubusercontent.com/hieudoanm/open.colors/master/script
 ```
 
 Both install to `~/.local/bin` by default; override with `INSTALL_DIR`.
-
-### Build from source
-
-```bash
-cargo build --release        # also prints the binary size
-./target/release/open-colors --version
-cargo test --workspace
-```
 
 ### Convert
 
@@ -63,25 +59,6 @@ open-colors figma palettes                       # browse every Figma palette
 open-colors random 5                             # five random colors
 open-colors random 3 --seed 7 --json             # reproducible, machine-readable
 ```
-
-## Repository layout
-
-```text
-crates/
-  open-colors-core/    # conversions, palette math, embedded Figma palette data
-  open-colors-cli/     # `open-colors` binary (clap)
-  open-colors-wasm/    # wasm-bindgen build consumed by the web playground
-packages/
-  landing/        # Next.js static site: landing + /app playground + /docs
-  extensions/     # VS Code, Zed and JetBrains extensions over open-colors-wasm
-scripts/          # install.sh / install-local.sh / svg-to-png.sh / sync-assets.sh
-assets/           # branding + demo assets (svg → png via svg-to-png.sh)
-docs/             # usage.md (full CLI reference), development.md
-```
-
-Editor extensions (`packages/extensions/`) run the same conversion engine in
-the editor via the WASM build — pick a color under the cursor and see HEX/RGB/
-HSL/OKLCH/CMYK instantly.
 
 ## Documentation
 
