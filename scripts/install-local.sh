@@ -36,7 +36,7 @@ Usage: install-local.sh [--cli|--vscode|--zed|--jetbrains|--desktop] [DEST]
   --cli        Build the open-colors binary and install into INSTALL_DIR
                (default; INSTALL_DIR defaults to ~/.local/bin)
   --vscode     Build the VS Code extension and install
-               vsix/@open.colors/open-colors-vscode.vsix via the 'code' CLI
+               vsix/open-colors-vscode.vsix via the 'code' CLI
   --zed        Build the Zed extension (wasm32-wasip2) and unpack the
                tarball into DEST/open-colors-zed (default ~/Downloads)
   --jetbrains  Build the JetBrains plugin zip (./gradlew buildPlugin)
@@ -74,7 +74,7 @@ install_vscode() {
   # output and previous vsix) so the package is always fresh.
   rm -rf "$VSCODE_DIR/out" "$VSCODE_DIR/wasm" "$VSCODE_DIR/vsix"
   (cd "$VSCODE_DIR" && pnpm package)
-  local vsix="$VSCODE_DIR/vsix/@open.colors/open-colors-vscode.vsix"
+  local vsix="$VSCODE_DIR/vsix/open-colors-vscode.vsix"
   [ -f "$vsix" ] || die "Expected $vsix after pnpm package"
 
   local dir="$DEST"
@@ -84,21 +84,21 @@ install_vscode() {
   if command -v code >/dev/null 2>&1; then
     log "Installing extension: code --install-extension $vsix"
     if code --install-extension "$vsix"; then
-      log "Installed @open.colors/open-colors-vscode"
+      log "Installed open-colors-vscode"
     else
-      log "code --install-extension failed; copied $dir/@open.colors/open-colors-vscode.vsix"
-      cp "$vsix" "$dir/@open.colors/open-colors-vscode.vsix"
+      log "code --install-extension failed; copied $dir/open-colors-vscode.vsix"
+      cp "$vsix" "$dir/open-colors-vscode.vsix"
     fi
   else
-    cp "$vsix" "$dir/@open.colors/open-colors-vscode.vsix"
-    log "Copied $dir/@open.colors/open-colors-vscode.vsix"
+    cp "$vsix" "$dir/open-colors-vscode.vsix"
+    log "Copied $dir/open-colors-vscode.vsix"
     cat <<EOF
 
 Next steps (VS Code):
   The 'code' CLI was not found. Install the extension manually:
   1. Open VS Code → Extensions view (Cmd+Shift+X)
   2. Click "…" → "Install from VSIX…"
-  3. Pick: $dir/@open.colors/open-colors-vscode.vsix
+  3. Pick: $dir/open-colors-vscode.vsix
 EOF
   fi
 }

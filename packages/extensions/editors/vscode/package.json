@@ -1,5 +1,5 @@
 {
-  "name": "@open.colors/@open.colors/open-colors-vscode",
+  "name": "open-colors-vscode",
   "displayName": "Open Colors",
   "icon": "icons/icon.png",
   "description": "Highlight, pick and convert colours \u2014 powered by the colors Rust engine compiled to WebAssembly.",
@@ -58,7 +58,7 @@
     "test": "vitest run",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "package": "node scripts/ensure-wasm.mjs && tsc -p . && node -e \"require('fs').mkdirSync('vsix',{recursive:true})\" && vsce package --out vsix/@open.colors/open-colors-vscode.vsix"
+    "package": "node scripts/ensure-wasm.mjs && tsc -p . && node -e \"require('fs').mkdirSync('vsix',{recursive:true})\" && vsce package --out vsix/open-colors-vscode.vsix"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
