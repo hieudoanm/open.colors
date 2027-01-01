@@ -1,5 +1,5 @@
 {
-  "name": "open-colors-vscode",
+  "name": "@open.colors/open-colors-vscode",
   "displayName": "Open Colors",
   "icon": "icons/icon.png",
   "description": "Highlight, pick and convert colours \u2014 powered by the colors Rust engine compiled to WebAssembly.",

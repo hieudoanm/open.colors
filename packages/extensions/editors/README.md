@@ -14,7 +14,7 @@ colour highlighting, picking, conversion, and palette generation, powered by
 
 ```bash
 # VS Code
-pnpm --filter open-colors-vscode build
+pnpm --filter @open.colors/open-colors-vscode build
 
 # Zed
 make -C packages/extensions/editors/zed package

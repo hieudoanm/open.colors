@@ -27,11 +27,11 @@ engine compiled to WebAssembly.
 ## Commands
 
 ```bash
-pnpm --filter open-colors-vscode typecheck
-pnpm --filter open-colors-vscode lint
-pnpm --filter open-colors-vscode test
-pnpm --filter open-colors-vscode build
-pnpm --filter open-colors-vscode package
+pnpm --filter @open.colors/open-colors-vscode typecheck
+pnpm --filter @open.colors/open-colors-vscode lint
+pnpm --filter @open.colors/open-colors-vscode test
+pnpm --filter @open.colors/open-colors-vscode build
+pnpm --filter @open.colors/open-colors-vscode package
 ```
 
 ## Conventions

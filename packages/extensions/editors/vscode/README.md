@@ -25,10 +25,10 @@ Replaces the functionality of `anseki.vscode-color` and
 
 ```bash
 pnpm install
-pnpm --filter open-colors-vscode build      # tsc -> out/ (auto-builds wasm if missing)
-pnpm --filter open-colors-vscode test       # vitest
-pnpm --filter open-colors-vscode lint
-pnpm --filter open-colors-vscode package    # -> vsix/open-colors-vscode.vsix
+pnpm --filter @open.colors/open-colors-vscode build      # tsc -> out/ (auto-builds wasm if missing)
+pnpm --filter @open.colors/open-colors-vscode test       # vitest
+pnpm --filter @open.colors/open-colors-vscode lint
+pnpm --filter @open.colors/open-colors-vscode package    # -> vsix/open-colors-vscode.vsix
 code --install-extension vsix/open-colors-vscode.vsix
 ```
 
