@@ -58,7 +58,8 @@ jobs:
 
       - name: Prefix artifact name
         run:
-          mv packages/extensions/editors/vscode/vsix/open-colors-vscode.vsix
+          mv
+          packages/extensions/editors/vscode/vsix/@open.colors/open-colors-vscode.vsix
           packages/extensions/editors/vscode/vsix/extension-vscode-colors.vsix
 
       - name: Upload extension artifact

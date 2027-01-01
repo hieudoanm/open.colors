@@ -1,8 +1,8 @@
 # AGENTS.md — packages/extensions/editors/vscode
 
-VS Code extension (`open-colors-vscode`, publisher `hieudoanm`) that highlights,
-picks and converts colour literals using the repo's own `open-colors-core`
-engine compiled to WebAssembly.
+VS Code extension (`@open.colors/open-colors-vscode`, publisher `hieudoanm`)
+that highlights, picks and converts colour literals using the repo's own
+`open-colors-core` engine compiled to WebAssembly.
 
 ## Structure
 
@@ -27,11 +27,11 @@ engine compiled to WebAssembly.
 ## Commands
 
 ```bash
-pnpm --filter open-colors-vscode typecheck
-pnpm --filter open-colors-vscode lint
-pnpm --filter open-colors-vscode test
-pnpm --filter open-colors-vscode build
-pnpm --filter open-colors-vscode package
+pnpm --filter @open.colors/open-colors-vscode typecheck
+pnpm --filter @open.colors/open-colors-vscode lint
+pnpm --filter @open.colors/open-colors-vscode test
+pnpm --filter @open.colors/open-colors-vscode build
+pnpm --filter @open.colors/open-colors-vscode package
 ```
 
 ## Conventions
